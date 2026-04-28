@@ -18,12 +18,17 @@
             --fg-muted: #94a3b8;
             --accent: #059669;
             --accent-light: #d1fae5;
+            --accent-hover: #047857;
             --border: #e2e8f0;
             --border-hover: #cbd5e1;
             --danger: #dc2626;
             --danger-light: #fee2e2;
             --warning: #f59e0b;
             --warning-light: #fef3c7;
+            --info: #3b82f6;
+            --info-light: #dbeafe;
+            --plus-color: #7c3aed;
+            --plus-light: #ede9fe;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -36,100 +41,193 @@
             line-height: 1.6;
         }
 
-        /* Editable */
         .editable {
             outline: none;
             border-radius: 6px;
-            padding: 2px 6px;
-            margin: -2px -6px;
+            padding: 2px 8px;
+            margin: -2px -8px;
             transition: all 0.15s ease;
             cursor: text;
             border: 2px solid transparent;
         }
         .editable:hover { background: var(--bg-elevated); }
-        .editable:focus {
-            background: var(--accent-light);
-            border-color: var(--accent);
+        .editable:focus { background: var(--accent-light); border-color: var(--accent); }
+
+        /* Toggle Switch */
+        .toggle-container {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--bg-elevated);
+            padding: 6px;
+            border-radius: 14px;
+            position: relative;
         }
+
+        .toggle-option {
+            padding: 8px 18px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            z-index: 1;
+            color: var(--fg-secondary);
+            white-space: nowrap;
+        }
+
+        .toggle-option.active {
+            color: white;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            top: 6px;
+            height: calc(100% - 12px);
+            background: var(--accent);
+            border-radius: 10px;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 0;
+        }
+
+        .toggle-container.plus-mode .toggle-slider { background: var(--plus-color); }
+        .toggle-container.plus-mode .toggle-option.active { color: white; }
 
         /* Plan Card */
         .plan-card {
             background: var(--bg-card);
             border: 2px solid var(--border);
-            border-radius: 16px;
-            padding: 28px;
-            position: relative;
-            transition: all 0.25s ease;
-        }
-        .plan-card:hover {
-            border-color: var(--border-hover);
-            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
-        }
-        .plan-card.featured {
-            border-color: var(--accent);
-            box-shadow: 0 0 0 4px var(--accent-light);
-        }
-        .featured-badge {
-            position: absolute;
-            top: -12px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: var(--accent);
-            color: white;
-            padding: 6px 20px;
             border-radius: 20px;
-            font-size: 12px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
+            padding: 28px 24px;
+            position: relative;
+            transition: all 0.3s ease;
         }
 
-        /* Feature list in card */
+        .plan-card:hover {
+            border-color: var(--border-hover);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+            transform: translateY(-4px);
+        }
+
+        .plan-card.featured {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px var(--accent-light), 0 12px 40px rgba(5,150,105,0.15);
+        }
+
+        .plan-card.plus-active {
+            border-color: var(--plus-color) !important;
+            box-shadow: 0 0 0 4px var(--plus-light), 0 12px 40px rgba(124,58,237,0.15) !important;
+        }
+
+        .featured-badge {
+            position: absolute;
+            top: -14px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, var(--accent), #10b981);
+            color: white;
+            padding: 8px 24px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .plan-card.plus-active .featured-badge {
+            background: linear-gradient(135deg, var(--plus-color), #a78bfa);
+        }
+
+        .price-display {
+            display: flex;
+            align-items: baseline;
+            gap: 4px;
+        }
+
+        .price-amount {
+            font-size: 42px;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .price-period {
+            font-size: 16px;
+            color: var(--fg-muted);
+        }
+
+        .price-original {
+            font-size: 16px;
+            color: var(--fg-muted);
+            text-decoration: line-through;
+            margin-right: 8px;
+        }
+
+        .yearly-badge {
+            display: inline-block;
+            background: var(--accent-light);
+            color: var(--accent);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            margin-top: 8px;
+        }
+
+        .plan-card.plus-active .yearly-badge {
+            background: var(--plus-light);
+            color: var(--plus-color);
+        }
+
+        .plus-indicator {
+            display: none;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--plus-color);
+            background: var(--plus-light);
+            padding: 4px 10px;
+            border-radius: 6px;
+            margin-bottom: 12px;
+            width: fit-content;
+        }
+
+        .plan-card.plus-active .plus-indicator { display: inline-flex; }
+
+        /* Card features */
         .card-feature-item {
             display: flex;
-            align-items: center;
+            align-items: flex-start;
             gap: 10px;
-            padding: 8px 0;
-            font-size: 14px;
+            padding: 10px 8px;
+            font-size: 13px;
             color: var(--fg-secondary);
             cursor: grab;
-            transition: background 0.15s;
             border-radius: 8px;
-            padding-left: 8px;
-            padding-right: 8px;
+            transition: all 0.15s;
         }
         .card-feature-item:hover { background: var(--bg-elevated); }
         .card-feature-item.dragging { opacity: 0.5; background: var(--accent-light); }
-        .card-feature-item .drag-handle {
-            cursor: grab;
-            color: var(--fg-muted);
-            flex-shrink: 0;
-        }
+        .card-feature-item .drag-handle { cursor: grab; color: var(--fg-muted); flex-shrink: 0; margin-top: 2px; }
         .card-feature-item .drag-handle:active { cursor: grabbing; }
-        .card-feature-item .feature-text {
-            flex: 1;
-        }
-        .card-feature-item .delete-feat-btn {
-            opacity: 0;
-            width: 24px;
-            height: 24px;
+        .card-feature-item .feature-text { flex: 1; line-height: 1.4; }
+        .card-feature-item .feat-actions { opacity: 0; display: flex; gap: 4px; flex-shrink: 0; }
+        .card-feature-item:hover .feat-actions { opacity: 1; }
+        .card-feat-btn {
+            width: 24px; height: 24px;
             border-radius: 6px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: transparent;
-            border: none;
-            color: var(--danger);
-            cursor: pointer;
-            transition: all 0.15s;
+            display: flex; align-items: center; justify-content: center;
+            background: transparent; border: none; cursor: pointer;
+            transition: all 0.15s; color: var(--fg-muted);
         }
-        .card-feature-item:hover .delete-feat-btn { opacity: 1; }
-        .card-feature-item .delete-feat-btn:hover { background: var(--danger-light); }
+        .card-feat-btn:hover { background: var(--bg-elevated); color: var(--fg); }
+        .card-feat-btn.del:hover { background: var(--danger-light); color: var(--danger); }
 
         /* Table */
         .data-table {
             width: 100%;
-            border-collapse: collapse;
+            border-collapse: separate;
+            border-spacing: 0;
             background: var(--bg-card);
             border-radius: 12px;
             overflow: hidden;
@@ -138,20 +236,25 @@
         .data-table th {
             background: var(--fg);
             color: white;
-            padding: 14px 16px;
+            padding: 14px 12px;
             text-align: left;
             font-weight: 600;
-            font-size: 13px;
+            font-size: 12px;
             text-transform: uppercase;
             letter-spacing: 0.5px;
         }
-        .data-table th:not(:first-child) { text-align: center; }
+        .data-table th:not(:first-child):not(:last-child) { text-align: center; }
 
         .section-header-row {
             background: linear-gradient(90deg, var(--accent-light), transparent);
-            cursor: pointer;
+            cursor: grab;
+            user-select: none;
+            border-left: 4px solid var(--accent) !important;
         }
-        .section-header-row:hover { background: linear-gradient(90deg, #b5f5dc, transparent); }
+        .section-header-row:active { cursor: grabbing; }
+        .section-header-row.dragging { opacity: 0.6; }
+        .section-header-row.drop-target-above { border-top: 3px dashed var(--accent); }
+        .section-header-row.drop-target-below { border-bottom: 3px dashed var(--accent); }
         .section-header-row td {
             padding: 14px 18px;
             font-weight: 700;
@@ -164,226 +267,208 @@
             padding: 10px 8px;
             border-bottom: 1px solid var(--border);
             transition: background 0.15s;
+            vertical-align: middle;
         }
         .feature-row:hover td { background: var(--bg-elevated); }
         .feature-row.dragging { opacity: 0.4; }
+        .feature-row.drop-target { background: var(--accent-light) !important; outline: 2px dashed var(--accent); outline-offset: -2px; }
 
-        /* Drag handle for table rows */
         .drag-handle-cell {
-            width: 36px;
-            text-align: center;
-            vertical-align: middle;
-            cursor: grab;
-            color: var(--fg-muted);
+            width: 40px; text-align: center; vertical-align: middle;
+            cursor: grab; color: var(--fg-muted);
         }
         .drag-handle-cell:active { cursor: grabbing; }
-        .drag-handle-cell svg { transition: transform 0.15s; }
-        .feature-row:hover .drag-handle-cell svg { transform: scale(1.2); }
+        .feature-row:hover .drag-handle-cell svg { transform: scale(1.2); color: var(--accent); }
 
-        /* Cell types */
         .check-cell {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 32px;
-            height: 32px;
-            border-radius: 8px;
-            font-weight: 700;
-            font-size: 16px;
-            cursor: pointer;
-            user-select: none;
-            transition: all 0.15s ease;
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 34px; height: 34px; border-radius: 8px;
+            font-weight: 700; font-size: 16px; cursor: pointer;
+            user-select: none; transition: all 0.15s ease;
         }
         .check-cell.yes { background: var(--accent-light); color: var(--accent); }
         .check-cell.no { background: var(--danger-light); color: var(--danger); }
         .check-cell:hover { transform: scale(1.15); }
 
         .text-cell {
-            display: inline-block;
-            padding: 4px 12px;
-            border-radius: 6px;
-            font-size: 13px;
-            font-weight: 500;
+            display: inline-block; padding: 5px 12px; border-radius: 6px;
+            font-size: 13px; font-weight: 500; max-width: 150px; word-break: break-word;
         }
         .addon-cell {
-            display: inline-block;
-            padding: 4px 12px;
-            border-radius: 6px;
-            font-size: 12px;
-            font-weight: 600;
-            background: var(--warning-light);
-            color: var(--warning);
+            display: inline-block; padding: 5px 12px; border-radius: 6px;
+            font-size: 11px; font-weight: 600; background: var(--warning-light); color: var(--warning);
         }
 
-        /* Buttons */
+        .row-action-btn {
+            width: 32px; height: 32px; border-radius: 8px;
+            display: inline-flex; align-items: center; justify-content: center;
+            background: var(--bg-elevated); border: 1px solid var(--border);
+            color: var(--fg-secondary); cursor: pointer; transition: all 0.15s;
+        }
+        .row-action-btn:hover { transform: scale(1.1); }
+        .row-action-btn.edit-btn:hover { background: var(--info-light); color: var(--info); border-color: var(--info); }
+        .row-action-btn.del-btn:hover { background: var(--danger-light); color: var(--danger); border-color: var(--danger); }
+
         .btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 12px 24px;
-            border-radius: 10px;
-            font-weight: 600;
-            font-size: 14px;
-            border: none;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            font-family: inherit;
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 12px 24px; border-radius: 10px; font-weight: 600; font-size: 14px;
+            border: none; cursor: pointer; transition: all 0.2s ease; font-family: inherit;
         }
         .btn-primary { background: var(--accent); color: white; }
-        .btn-primary:hover { background: #047857; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(5,150,105,0.3); }
+        .btn-primary:hover { background: var(--accent-hover); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(5,150,105,0.3); }
         .btn-secondary { background: var(--bg-elevated); color: var(--fg); border: 2px solid var(--border); }
-        .btn-secondary:hover { border-color: var(--fg-secondary); background: var(--bg-card); }
+        .btn-secondary:hover { border-color: var(--fg-secondary); }
         .btn-danger { background: var(--danger); color: white; }
         .btn-danger:hover { background: #b91c1c; }
+        .btn-sm { padding: 8px 14px; font-size: 12px; border-radius: 8px; }
         .btn-icon {
-            width: 34px;
-            height: 34px;
-            padding: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 8px;
-            background: var(--bg-elevated);
-            border: 1px solid var(--border);
-            color: var(--fg-secondary);
-            cursor: pointer;
-            transition: all 0.15s;
+            width: 36px; height: 36px; padding: 0;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 10px; background: var(--bg-elevated);
+            border: 1px solid var(--border); color: var(--fg-secondary); cursor: pointer; transition: all 0.15s;
         }
         .btn-icon:hover { background: var(--danger); color: white; border-color: var(--danger); }
         .btn-icon.add:hover { background: var(--accent); color: white; border-color: var(--accent); }
-        .btn-sm { padding: 6px 12px; font-size: 12px; border-radius: 6px; }
 
-        /* Modal */
         .modal-backdrop {
-            position: fixed;
-            inset: 0;
-            background: rgba(15,23,42,0.6);
-            backdrop-filter: blur(4px);
-            z-index: 1000;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
+            position: fixed; inset: 0;
+            background: rgba(15,23,42,0.65); backdrop-filter: blur(6px);
+            z-index: 1000; display: none; align-items: center; justify-content: center; padding: 20px;
         }
-        .modal-backdrop.show { display: flex; }
+        .modal-backdrop.show { display: flex; animation: fadeIn 0.2s ease; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
         .modal-box {
-            background: var(--bg-card);
-            border-radius: 20px;
-            padding: 32px;
-            max-width: 520px;
-            width: 100%;
-            max-height: 90vh;
-            overflow-y: auto;
-            box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+            background: var(--bg-card); border-radius: 20px; padding: 28px;
+            max-width: 560px; width: 100%; max-height: 90vh; overflow-y: auto;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.25); animation: slideUp 0.25s ease;
         }
-        .form-group { margin-bottom: 18px; }
-        .form-label { display: block; font-weight: 600; font-size: 13px; color: var(--fg-secondary); margin-bottom: 8px; }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        .form-group { margin-bottom: 16px; }
+        .form-label { display: block; font-weight: 600; font-size: 13px; color: var(--fg-secondary); margin-bottom: 6px; }
         .form-input {
-            width: 100%; padding: 12px 16px;
-            border: 2px solid var(--border);
-            border-radius: 10px;
-            font-size: 14px;
-            font-family: inherit;
-            transition: border-color 0.15s;
+            width: 100%; padding: 12px 14px; border: 2px solid var(--border);
+            border-radius: 10px; font-size: 14px; font-family: inherit; transition: border-color 0.15s;
         }
         .form-input:focus { outline: none; border-color: var(--accent); }
         .form-select {
             appearance: none;
             background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23475569'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
-            background-repeat: no-repeat;
-            background-position: right 12px center;
-            background-size: 18px;
-            padding-right: 40px;
+            background-repeat: no-repeat; background-position: right 12px center; background-size: 16px; padding-right: 38px;
         }
 
-        /* Toast */
+        .edit-plan-value {
+            background: var(--bg-elevated); border-radius: 10px; padding: 14px; margin-bottom: 12px;
+        }
+        .edit-plan-value label { font-size: 12px; font-weight: 600; color: var(--fg-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+
         .toast {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            background: var(--fg);
-            color: white;
-            padding: 16px 24px;
-            border-radius: 12px;
-            font-weight: 500;
-            display: none;
-            align-items: center;
-            gap: 10px;
-            z-index: 2000;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            position: fixed; bottom: 30px; right: 30px;
+            background: var(--fg); color: white; padding: 16px 24px; border-radius: 12px;
+            font-weight: 500; display: none; align-items: center; gap: 10px;
+            z-index: 2000; box-shadow: 0 10px 40px rgba(0,0,0,0.2);
         }
-        .toast.show { display: flex; animation: slideUp 0.3s ease; }
-        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .toast.show { display: flex; animation: toastIn 0.3s ease; }
+        @keyframes toastIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
 
-        /* Status bar */
         .status-bar {
-            background: var(--bg-elevated);
-            border-top: 1px solid var(--border);
-            padding: 16px 24px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            position: sticky;
-            bottom: 0;
-            z-index: 50;
+            background: var(--bg-elevated); border-top: 1px solid var(--border);
+            padding: 14px 24px; display: flex; align-items: center; justify-content: space-between;
+            position: sticky; bottom: 0; z-index: 50;
         }
-        .status-dot {
-            width: 10px; height: 10px;
-            border-radius: 50%;
-            display: inline-block;
-            margin-right: 8px;
-        }
+        .status-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-right: 8px; }
         .status-dot.saved { background: var(--accent); }
         .status-dot.unsaved { background: var(--warning); animation: blink 1s infinite; }
         @keyframes blink { 50% { opacity: 0.4; } }
 
-        .chevron-icon { transition: transform 0.2s; }
+        .chevron-icon { transition: transform 0.2s; display: inline-block; }
         .chevron-icon.open { transform: rotate(180deg); }
 
         @media (max-width: 768px) {
             .plan-grid { grid-template-columns: 1fr !important; }
             .table-scroll { overflow-x: auto; }
-            .data-table { min-width: 750px; }
+            .data-table { min-width: 800px; }
+            .modal-box { padding: 20px; margin: 10px; }
+            .toggle-container { font-size: 12px; }
+            .toggle-option { padding: 6px 12px; }
         }
     </style>
 </head>
 <body>
 
-<header style="background: var(--bg-card); border-bottom: 2px solid var(--border); padding: 20px 32px;">
+<!-- Header -->
+<header style="background: var(--bg-card); border-bottom: 2px solid var(--border); padding: 18px 28px;">
     <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;">
-        <div style="display:flex;align-items:center;gap:16px;">
-            <div style="width:48px;height:48px;background:linear-gradient(135deg,var(--accent),#10b981);border-radius:12px;display:flex;align-items:center;justify-content:center;">
+        <div style="display:flex;align-items:center;gap:14px;">
+            <div style="width:46px;height:46px;background:linear-gradient(135deg,var(--accent),#10b981);border-radius:12px;display:flex;align-items:center;justify-content:center;">
                 <svg width="24" height="24" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><path d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
             </div>
             <div>
-                <h1 style="font-size:22px;font-weight:800;">Pricing Plans Editor</h1>
-                <p style="font-size:13px;color:var(--fg-secondary);">Click any text to edit. Drag rows to reorder.</p>
+                <h1 style="font-size:20px;font-weight:800;">Pricing Plans Editor</h1>
+                <p style="font-size:12px;color:var(--fg-secondary);">Monthly/Yearly + Shopify/Shopify Plus Toggle</p>
             </div>
         </div>
-        <div style="display:flex;gap:12px;">
-            <button id="addPlanBtn" class="btn btn-secondary"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 4v16m8-8H4"/></svg> Add Plan</button>
-            <button id="saveBtn" class="btn btn-primary"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/></svg> Save Changes</button>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button id="addPlanBtn" class="btn btn-secondary btn-sm"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 4v16m8-8H4"/></svg> Add Plan</button>
+            <button id="saveBtn" class="btn btn-primary"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/></svg> Save Changes</button>
         </div>
     </div>
 </header>
 
-<main style="max-width:1400px;margin:0 auto;padding:32px;padding-bottom:100px;">
+<main style="max-width:1440px;margin:0 auto;padding:28px;padding-bottom:100px;">
 
-<section style="margin-bottom:48px;">
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:16px;">
-        <h2 style="font-size:26px;font-weight:800;">Pricing Plans</h2>
-        <span style="font-size:13px;color:var(--fg-secondary);background:var(--bg-elevated);padding:6px 14px;border-radius:20px;">All fields editable + draggable</span>
+<!-- Global Toggles Section -->
+<section style="margin-bottom:32px;">
+    <div style="background:var(--bg-card);border:2px solid var(--border);border-radius:20px;padding:24px 28px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;">
+        
+        <!-- Shopify / Shopify Plus Toggle -->
+        <div style="display:flex;align-items:center;gap:16px;">
+            <span style="font-weight:700;font-size:14px;color:var(--fg-secondary);">Store Type:</span>
+            <div class="toggle-container" id="shopifyToggle">
+                <div class="toggle-slider" id="shopifySlider"></div>
+                <div class="toggle-option active" id="optShopify" onclick="setMode('shopify')">Shopify</div>
+                <div class="toggle-option" id="optPlus" onclick="setMode('plus')">Shopify Plus</div>
+            </div>
+        </div>
+
+        <!-- Monthly / Yearly Toggle -->
+        <div style="display:flex;align-items:center;gap:16px;">
+            <span style="font-weight:700;font-size:14px;color:var(--fg-secondary);">Billing:</span>
+            <div class="toggle-container" id="billingToggle">
+                <div class="toggle-slider" id="billingSlider"></div>
+                <div class="toggle-option active" id="optMonthly" onclick="setBilling('monthly')">Monthly</div>
+                <div class="toggle-option" id="optYearly" onclick="setBilling('yearly')">Yearly</div>
+            </div>
+            <span id="yearlySavings" style="display:none;font-size:12px;font-weight:600;color:var(--accent);background:var(--accent-light);padding:4px 12px;border-radius:8px;">Save ~17%</span>
+        </div>
+
     </div>
-    <div id="planCardsContainer" class="plan-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;"></div>
 </section>
 
+<!-- Pricing Cards -->
+<section style="margin-bottom:44px;">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:12px;">
+        <h2 style="font-size:24px;font-weight:800;">Pricing Plans</h2>
+        <span style="font-size:12px;color:var(--fg-muted);background:var(--bg-elevated);padding:5px 12px;border-radius:16px;">Click any field to edit | Drag features to reorder</span>
+    </div>
+    <div id="planCardsContainer" class="plan-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px;"></div>
+</section>
+
+<!-- Feature Table -->
 <section>
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:16px;">
-        <h2 style="font-size:26px;font-weight:800;">Feature Comparison</h2>
-        <div style="display:flex;gap:10px;">
-            <button id="addSectionBtn" class="btn btn-secondary" style="padding:10px 18px;font-size:13px;"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 4v16m8-8H4"/></svg> Add Section</button>
-            <button id="exportBtn" class="btn btn-secondary" style="padding:10px 18px;font-size:13px;"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg> Export JSON</button>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:12px;">
+        <h2 style="font-size:24px;font-weight:800;">Feature Comparison</h2>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="addSectionBtn" class="btn btn-secondary btn-sm"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg> Add Section</button>
+            <button id="exportBtn" class="btn btn-secondary btn-sm"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg> Export</button>
         </div>
+    </div>
+    <div style="font-size:12px;color:var(--fg-muted);margin-bottom:8px;display:flex;gap:16px;flex-wrap:wrap;">
+        <span><strong>Tips:</strong></span>
+        <span>Drag section header to reorder groups</span>
+        <span>Drag row handle to move within/between groups</span>
+        <span>Click pencil icon to edit all cells for a row</span>
     </div>
     <div class="table-scroll">
         <table class="data-table" id="mainTable">
@@ -401,20 +486,44 @@
         <span id="statusText">Ready</span>
     </div>
     <div style="font-size:12px;color:var(--fg-muted);">
-        Last saved: <span id="lastSaved">Never</span>
+        Saved: <span id="lastSaved">Never</span>
     </div>
 </div>
 
-<!-- Row Modal -->
+<!-- Edit Row Modal -->
+<div class="modal-backdrop" id="editRowModal">
+    <div class="modal-box">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
+            <h3 style="font-size:18px;font-weight:800;" id="editRowTitle">Edit Feature Row</h3>
+            <button onclick="closeModal('editRowModal')" style="background:none;border:none;font-size:24px;cursor:pointer;color:var(--fg-muted);line-height:1;">&times;</button>
+        </div>
+        <div class="form-group">
+            <label class="form-label">Feature Name</label>
+            <input type="text" class="form-input" id="editRowNameInput">
+        </div>
+        <p class="form-label">Values per Plan:</p>
+        <div id="editRowValuesContainer"></div>
+        <div style="display:flex;gap:12px;margin-top:24px;">
+            <button class="btn btn-secondary" style="flex:1" onclick="closeModal('editRowModal')">Cancel</button>
+            <button class="btn btn-primary" style="flex:1" id="saveEditRowBtn">Save Row</button>
+        </div>
+    </div>
+</div>
+
+<!-- Add Row Modal -->
 <div class="modal-backdrop" id="rowModal">
     <div class="modal-box">
-        <h3 style="font-size:20px;font-weight:800;margin-bottom:24px;" id="rowModalTitle">Add New Feature Row</h3>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
+            <h3 style="font-size:18px;font-weight:800;">Add New Feature Row</h3>
+            <button onclick="closeModal('rowModal')" style="background:none;border:none;font-size:24px;cursor:pointer;color:var(--fg-muted);line-height:1;">&times;</button>
+        </div>
         <div class="form-group">
             <label class="form-label">Feature Name</label>
             <input type="text" class="form-input" id="rowNameInput" placeholder="Enter feature name...">
         </div>
+        <p class="form-label">Values per Plan:</p>
         <div id="rowValuesContainer"></div>
-        <div style="display:flex;gap:12px;margin-top:28px;">
+        <div style="display:flex;gap:12px;margin-top:24px;">
             <button class="btn btn-secondary" style="flex:1" onclick="closeModal('rowModal')">Cancel</button>
             <button class="btn btn-primary" style="flex:1" id="saveRowBtn">Save Row</button>
         </div>
@@ -424,12 +533,15 @@
 <!-- Section Modal -->
 <div class="modal-backdrop" id="sectionModal">
     <div class="modal-box">
-        <h3 style="font-size:20px;font-weight:800;margin-bottom:24px;">Add New Section</h3>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
+            <h3 style="font-size:18px;font-weight:800;">Add New Section</h3>
+            <button onclick="closeModal('sectionModal')" style="background:none;border:none;font-size:24px;cursor:pointer;color:var(--fg-muted);line-height:1;">&times;</button>
+        </div>
         <div class="form-group">
             <label class="form-label">Section Name</label>
             <input type="text" class="form-input" id="sectionNameInput" placeholder="e.g., Search, Filters...">
         </div>
-        <div style="display:flex;gap:12px;margin-top:28px;">
+        <div style="display:flex;gap:12px;margin-top:24px;">
             <button class="btn btn-secondary" style="flex:1" onclick="closeModal('sectionModal')">Cancel</button>
             <button class="btn btn-primary" style="flex:1" id="saveSectionBtn">Create Section</button>
         </div>
@@ -439,257 +551,355 @@
 <!-- Plan Modal -->
 <div class="modal-backdrop" id="planModal">
     <div class="modal-box">
-        <h3 style="font-size:20px;font-weight:800;margin-bottom:24px;">Add New Plan</h3>
-        <div class="form-group">
-            <label class="form-label">Plan Name</label>
-            <input type="text" class="form-input" id="planNameInput" placeholder="e.g., Starter, Pro">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
+            <h3 style="font-size:18px;font-weight:800;">Add New Plan</h3>
+            <button onclick="closeModal('planModal')" style="background:none;border:none;font-size:24px;cursor:pointer;color:var(--fg-muted);line-height:1;">&times;</button>
         </div>
+        <div class="form-group"><label class="form-label">Plan Name</label><input type="text" class="form-input" id="planNameInput" placeholder="e.g., Starter, Pro"></div>
+        <div class="form-group"><label class="form-label">Price (Monthly)</label><input type="text" class="form-input" id="planPriceInput" placeholder="e.g., $29"></div>
+        <div class="form-group"><label class="form-label">Price (Yearly)</label><input type="text" class="form-input" id="planPriceYearlyInput" placeholder="e.g., $290 (Save 17%)"></div>
+        <div class="form-group"><label class="form-label">Shopify Plus Price (Monthly)</label><input type="text" class="form-input" id="planPricePlusInput" placeholder="e.g., $39"></div>
+        <div class="form-group"><label class="form-label">Shopify Plus Price (Yearly)</label><input type="text" class="form-input" id="planPricePlusYearlyInput" placeholder="e.g., $390"></div>
+        <div class="form-group"><label class="form-label">Product Range / Description</label><input type="text" class="form-input" id="planRangeInput" placeholder="e.g., Up to 10k products"></div>
         <div class="form-group">
-            <label class="form-label">Price</label>
-            <input type="text" class="form-input" id="planPriceInput" placeholder="e.g., $29, Free, Quote">
-        </div>
-        <div class="form-group">
-            <label class="form-label">Product Range / Description</label>
-            <input type="text" class="form-input" id="planRangeInput" placeholder="e.g., Up to 10k products">
-        </div>
-        <div class="form-group">
-            <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:500;color:var(--fg-secondary)">
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:500;color:var(--fg-secondary)">
                 <input type="checkbox" id="planFeaturedCheck" style="width:18px;height:18px;accent-color:var(--accent)"> Mark as Featured
             </label>
         </div>
-        <div style="display:flex;gap:12px;margin-top:28px;">
+        <div style="display:flex;gap:12px;margin-top:24px;">
             <button class="btn btn-secondary" style="flex:1" onclick="closeModal('planModal')">Cancel</button>
             <button class="btn btn-primary" style="flex:1" id="savePlanBtn">Add Plan</button>
         </div>
     </div>
 </div>
 
-<!-- Toast -->
 <div class="toast" id="toast">
-    <svg width="20" height="20" fill="none" stroke="#10b981" stroke-width="2" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
+    <svg width="20" height="20" fill="none" stroke="#10b981" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
     <span id="toastMsg">Saved!</span>
 </div>
 
 <script>
 // =============================================
-// STORAGE KEY - MUST BE CONSISTENT
+// CONFIGURATION
 // =============================================
-const STORAGE_KEY = 'pricingEditorData_v3';
+const STORAGE_KEY = 'pricingEditorData_v5';
 
 // =============================================
-// DEFAULT DATA
+// GLOBAL STATE
+// =============================================
+let appData = null;
+let hasUnsavedChanges = false;
+let currentEditSection = null;
+let currentEditingRowId = null;
+
+// Toggle states
+let currentMode = 'shopify'; // 'shopify' or 'plus'
+let currentBilling = 'monthly'; // 'monthly' or 'yearly'
+
+// =============================================
+// DEFAULT DATA (from your JSON)
 // =============================================
 const DEFAULT_DATA = {
-    plans: [
-        { id: 'free', name: 'Free', price: '$0', range: '< 5k sản phẩm', featured: false,
-          features: ['Core features included', 'Email support'] },
-        { id: 'pro', name: 'Professional', price: '$15', range: '5k-50k products', featured: true,
-          features: ['Everything in Free', 'Priority email support', 'Advanced analytics', 'API access'] },
-        { id: 'advanced', name: 'Advanced', price: '$45', range: '50k-200k products', featured: false,
-          features: ['Everything in Pro', 'Dedicated support manager', 'Custom integrations', 'SLA guarantee'] },
-        { id: 'enterprise', name: 'Enterprise', price: 'Quote', range: '>200k products', featured: false,
-          features: ['Everything in Advanced', '24/7 phone support', 'On-premise deployment', 'Custom contracts'] }
+    "plans": [
+        {
+            "id": "free",
+            "name": "Free",
+            "price": "$0",
+            "priceYearly": "$0",
+            "pricePlus": "$0",
+            "pricePlusYearly": "$0",
+            "range": "Support Up To 5000 Products",
+            "featured": false,
+            "features": [
+                "Core features included",
+                "Email support",
+                "Chat support",
+                "Limited UI Customize"
+            ]
+        },
+        {
+            "id": "pro",
+            "name": "Professional",
+            "price": "$15",
+            "priceYearly": "$150",
+            "pricePlus": "$22",
+            "pricePlusYearly": "$220",
+            "range": "Support 5k-50k products",
+            "featured": true,
+            "features": [
+                "Everything in Free",
+                "Priority Live Chat Support",
+                "Priority email support",
+                "Limited UI Customize"
+            ]
+        },
+        {
+            "id": "advanced",
+            "name": "Advanced",
+            "price": "$45",
+            "priceYearly": "$450",
+            "pricePlus": "$65",
+            "pricePlusYearly": "$650",
+            "range": "Support 50k-200k products",
+            "featured": false,
+            "features": [
+                "Everything in Pro",
+                "12h Priority Live Chat Support",
+                "Limited UI Customize"
+            ]
+        },
+        {
+            "id": "enterprise",
+            "name": "Enterprise",
+            "price": "Quote",
+            "priceYearly": "Quote",
+            "pricePlus": "Quote",
+            "pricePlusYearly": "Quote",
+            "range": "Support >200k products",
+            "featured": false,
+            "features": [
+                "Everything in Advanced",
+                "24/7 Priority support",
+                "Custom contracts",
+                "Unlimited UI Customize"
+            ]
+        }
     ],
-    sections: [
+    "sections": [
         {
-            id: 'sec_search',
-            name: 'Search',
-            collapsed: false,
-            rows: [
-                { id: 'r1', name: 'Instant search display', values: { free: true, pro: true, advanced: true, enterprise: true }},
-                { id: 'r2', name: 'Keyword search (relevance settings)', values: { free: true, pro: true, advanced: true, enterprise: true }},
-                { id: 'r3', name: 'Search suggestion dictionary', values: { free: 'Basic', pro: 'Standard', advanced: 'Advanced', enterprise: 'AI-enhanced' }},
-                { id: 'r4', name: 'Search redirects', values: { free: false, pro: true, advanced: true, enterprise: true }},
-                { id: 'r5', name: 'Full-text search', values: { free: true, pro: true, advanced: true, enterprise: true }},
-                { id: 'r6', name: 'Fallback search', values: { free: true, pro: true, advanced: true, enterprise: true }},
-                { id: 'r7', name: 'Custom search display', values: { free: false, pro: true, advanced: true, enterprise: true }},
-                { id: 'r8', name: 'Metafields in search', values: { free: false, pro: true, advanced: true, enterprise: true }},
-                { id: 'r9', name: 'Stop words', values: { free: false, pro: true, advanced: true, enterprise: true }},
-                { id: 'r10', name: 'No search result suggestion', values: { free: false, pro: true, advanced: true, enterprise: true }},
-                { id: 'r11', name: 'Spell check', values: { free: true, pro: true, advanced: true, enterprise: true }},
-                { id: 'r12', name: 'Typo tolerance', values: { free: true, pro: true, advanced: true, enterprise: true }},
-                { id: 'r13', name: 'Autocomplete', values: { free: 'Basic', pro: 'Advanced', advanced: 'Advanced', enterprise: 'AI' }},
-                { id: 'r14', name: 'Content search (blogs/pages)', values: { free: false, pro: false, advanced: true, enterprise: true }},
-                { id: 'r15', name: 'Manual synonyms', values: { free: false, pro: false, advanced: 'Add-on', enterprise: true }},
-                { id: 'r16', name: 'AI synonyms', values: { free: false, pro: false, advanced: 'Add-on', enterprise: true }},
-                { id: 'r17', name: 'In-collection search', values: { free: false, pro: false, advanced: 'Add-on', enterprise: true }},
-                { id: 'r18', name: 'Semantic search', values: { free: false, pro: false, advanced: false, enterprise: true }}
+            "id": "sec_search",
+            "name": "Search",
+            "collapsed": false,
+            "rows": [
+                {"id":"r1","name":"Instant search display","values":{"free":true,"pro":true,"advanced":true,"enterprise":true}},
+                {"id":"r2","name":"Keyword search (relevance settings)","values":{"free":true,"pro":true,"advanced":true,"enterprise":true}},
+                {"id":"r3","name":"Search suggestion dictionary","values":{"free":"Basic","pro":"Standard","advanced":"Advanced","enterprise":"AI-enhanced"}},
+                {"id":"r5","name":"Full-text search","values":{"free":true,"pro":true,"advanced":true,"enterprise":true}},
+                {"id":"r12","name":"Typo tolerance","values":{"free":true,"pro":true,"advanced":true,"enterprise":true}},
+                {"id":"r13","name":"Autocomplete","values":{"free":"Basic","pro":"Advanced","advanced":"Advanced","enterprise":"AI"}},
+                {"id":"r15","name":"Manual synonyms","values":{"free":false,"pro":false,"advanced":"Add-on","enterprise":true}},
+                {"id":"r16","name":"AI synonyms","values":{"free":false,"pro":false,"advanced":"Add-on","enterprise":true}},
+                {"id":"r17","name":"In-collection search","values":{"free":false,"pro":false,"advanced":"Add-on","enterprise":true}}
             ]
         },
         {
-            id: 'sec_filters',
-            name: 'Product Filters',
-            collapsed: false,
-            rows: [
-                { id: 'f1', name: 'Filter by product options & attributes', values: { free: true, pro: true, advanced: true, enterprise: true }},
-                { id: 'f2', name: 'Metafields', values: { free: false, pro: 'Add-on', advanced: true, enterprise: true }},
-                { id: 'f3', name: 'Multi-language', values: { free: false, pro: 'ChatGPT translation', advanced: true, enterprise: 'full' }},
-                { id: 'f4', name: 'Default collection filter tree', values: { free: true, pro: true, advanced: true, enterprise: true }},
-                { id: 'f5', name: 'Search filter tree', values: { free: false, pro: true, advanced: true, enterprise: true }},
-                { id: 'f6', name: 'Custom filters for different collections', values: { free: false, pro: true, advanced: true, enterprise: true }},
-                { id: 'f7', name: 'Multiple display options', values: { free: 'Vertical only', pro: 'All layouts', advanced: 'All + grid', enterprise: 'Custom' }},
-                { id: 'f8', name: 'Swatch filters (images, color picker)', values: { free: false, pro: 'Add-on', advanced: true, enterprise: true }},
-                { id: 'f9', name: 'Merged values', values: { free: false, pro: false, advanced: 'Add-on', enterprise: true }},
-                { id: 'f10', name: 'Code editor', values: { free: false, pro: false, advanced: true, enterprise: true }},
-                { id: 'f11', name: 'Custom range sliders', values: { free: false, pro: false, advanced: true, enterprise: true }},
-                { id: 'f12', name: 'Variants display', values: { free: 'Basic', pro: 'Add-on', advanced: true, enterprise: true }},
-                { id: 'f13', name: 'Filter by inventory locations', values: { free: false, pro: false, advanced: false, enterprise: true }}
+            "id": "sec_filters",
+            "name": "Product Filters",
+            "collapsed": false,
+            "rows": [
+                {"id":"f1","name":"Filter by product options & attributes","values":{"free":true,"pro":true,"advanced":true,"enterprise":true}},
+                {"id":"f4","name":"Default collection filter tree","values":{"free":true,"pro":true,"advanced":true,"enterprise":true}},
+                {"id":"id_1777370897730_0q9i5ry63","name":"Metafields","values":{"free":"20","pro":"20","advanced":"20","enterprise":"20"}},
+                {"id":"f5","name":"Search filter tree","values":{"free":false,"pro":true,"advanced":true,"enterprise":true}},
+                {"id":"f6","name":"Custom filters for different collections","values":{"free":false,"pro":true,"advanced":true,"enterprise":true}},
+                {"id":"f7","name":"Multiple display options","values":{"free":"Vertical only","pro":"All layouts","advanced":"All + grid","enterprise":"Custom"}},
+                {"id":"f8","name":"Swatch filters (images, color picker)","values":{"free":true,"pro":"Add-on","advanced":true,"enterprise":true}},
+                {"id":"f12","name":"Variants display","values":{"free":"Basic","pro":"Add-on","advanced":true,"enterprise":true}}
             ]
         },
         {
-            id: 'sec_analytics',
-            name: 'Analytics',
-            collapsed: false,
-            rows: [
-                { id: 'a1', name: 'Data retention period', values: { free: '7 days', pro: '90 days', advanced: '180 days', enterprise: 'Custom' }},
-                { id: 'a2', name: 'Filter analytics', values: { free: true, pro: true, advanced: true, enterprise: true }},
-                { id: 'a3', name: 'Popular filter combos', values: { free: false, pro: true, advanced: true, enterprise: true }},
-                { id: 'a4', name: 'Search analytics', values: { free: true, pro: true, advanced: true, enterprise: true }},
-                { id: 'a5', name: 'Top search queries with empty results', values: { free: true, pro: true, advanced: true, enterprise: true }},
-                { id: 'a6', name: 'Most visited products', values: { free: false, pro: true, advanced: true, enterprise: true }},
-                { id: 'a7', name: 'Analytics data retention', values: { free: '7 days', pro: '90 days', advanced: '180 days', enterprise: '365+ days' }}
+            "id": "sec_analytics",
+            "name": "Analytics",
+            "collapsed": false,
+            "rows": [
+                {"id":"a1","name":"Data retention period","values":{"free":"7 days","pro":"90 days","advanced":"180 days","enterprise":"Custom"}},
+                {"id":"a2","name":"Filter analytics","values":{"free":true,"pro":true,"advanced":true,"enterprise":true}},
+                {"id":"a4","name":"Search analytics","values":{"free":true,"pro":true,"advanced":true,"enterprise":true}},
+                {"id":"a5","name":"Top search queries with empty results","values":{"free":true,"pro":true,"advanced":true,"enterprise":true}},
+                {"id":"a6","name":"Most visited products","values":{"free":false,"pro":true,"advanced":true,"enterprise":true}},
+                {"id":"a7","name":"Analytics data retention","values":{"free":"7 days","pro":"90 days","advanced":"180 days","enterprise":"365+ days"}}
             ]
         },
         {
-            id: 'sec_sync',
-            name: 'Sync & Others',
-            collapsed: false,
-            rows: [
-                { id: 's1', name: 'Sync frequency', values: { free: '4 hours', pro: '1 hour', advanced: '15 min', enterprise: 'Real-time' }},
-                { id: 's2', name: 'Product live sync', values: { free: false, pro: false, advanced: true, enterprise: true }},
-                { id: 's3', name: 'Manual sync', values: { free: true, pro: true, advanced: true, enterprise: true }},
-                { id: 's4', name: 'Multi Languages', values: { free: 'Basic (manual)', pro: 'AI-translated', advanced: 'AI + custom', enterprise: 'Full' }},
-                { id: 's5', name: 'Multi Currencies', values: { free: false, pro: false, advanced: 'Add-on', enterprise: true }},
-                { id: 's6', name: 'Shopify Market Catalog', values: { free: false, pro: false, advanced: false, enterprise: true }},
-                { id: 's7', name: 'B2B catalogs & pricing', values: { free: false, pro: false, advanced: 'Add-on', enterprise: true }},
-                { id: 's8', name: 'Webhook sync', values: { free: false, pro: false, advanced: false, enterprise: true }},
-                { id: 's9', name: 'Schedule sync', values: { free: false, pro: false, advanced: true, enterprise: true }},
-                { id: 's10', name: 'Shopify API checks', values: { free: '1,000/day', pro: '10,000/day', advanced: '50,000/day', enterprise: 'Unlimited' }},
-                { id: 's11', name: 'Standard Support', values: { free: '72h', pro: '48h', advanced: '24h', enterprise: 'Priority' }},
-                { id: 's12', name: 'Priority Support', values: { free: false, pro: false, advanced: false, enterprise: '12h + account manager' }}
+            "id": "sec_sync",
+            "name": "Sync & Others",
+            "collapsed": false,
+            "rows": [
+                {"id":"s1","name":"Sync frequency","values":{"free":"4 hours","pro":"1 hour","advanced":"15 min","enterprise":"Real-time"}},
+                {"id":"s2","name":"Real-time sync","values":{"free":false,"pro":false,"advanced":true,"enterprise":true}},
+                {"id":"s3","name":"Manual sync","values":{"free":true,"pro":true,"advanced":true,"enterprise":true}},
+                {"id":"s9","name":"Schedule sync","values":{"free":false,"pro":false,"advanced":true,"enterprise":true}},
+                {"id":"s11","name":"Standard Support","values":{"free":"48h","pro":"24h","advanced":"12h","enterprise":"Priority"}},
+                {"id":"s12","name":"Priority Support","values":{"free":false,"pro":true,"advanced":true,"enterprise":"12h + account manager"}}
             ]
         },
         {
-            id: 'sec_integrations',
-            name: 'Integrations (Pre-built)',
-            collapsed: false,
-            rows: [
-                { id: 'i1', name: 'Globo Product Options, Variant', values: { free: false, pro: true, advanced: true, enterprise: true }},
-                { id: 'i2', name: 'SA Request a Quote, Hide Price', values: { free: false, pro: true, advanced: true, enterprise: true }},
-                { id: 'i3', name: 'GLO Color Swatch & Bundles', values: { free: true, pro: true, advanced: true, enterprise: true }},
-                { id: 'i4', name: 'Judge.me / Yotpo / Reviews', values: { free: true, pro: true, advanced: true, enterprise: true }},
-                { id: 'i5', name: 'OPTIS Swatch', values: { free: true, pro: true, advanced: true, enterprise: true }},
-                { id: 'i6', name: 'Swym / Wishlist Plus', values: { free: false, pro: true, advanced: true, enterprise: true }},
-                { id: 'i7', name: 'Transcy / Weglot / langify', values: { free: false, pro: true, advanced: true, enterprise: true }}
+            "id": "id_1777370299121_hofmzxqf4",
+            "name": "Advanced Features",
+            "collapsed": false,
+            "rows": [
+                {"id":"id_1777370482946_7a50ed1s3","name":"Multi-Language Support","values":{"free":"Basic (Manual)","pro":"Basic (Manual)","advanced":"AI-translated","enterprise":"AI-translated"}},
+                {"id":"id_1777370518249_8t7bkr3dx","name":"Multi-Currency Support","values":{"free":true,"pro":true,"advanced":true,"enterprise":true}},
+                {"id":"id_1777370422098_0x7uuk2pi","name":"YMM","values":{"free":"$5","pro":"$5","advanced":"$5","enterprise":"$5"}},
+                {"id":"id_1777370660601_8dc97k392","name":"B2B Tool Sets","values":{"free":"$10","pro":"$10","advanced":"$10","enterprise":"$10"}},
+                {"id":"id_1777370714817_7mm3c0i5p","name":"Merged Group Filter","values":{"free":"$4","pro":"$4","advanced":"$4","enterprise":"$4"}},
+                {"id":"id_1777370735057_j0o1m25o5","name":"Multi-Level Filter","values":{"free":"$5","pro":"$5","advanced":"$5","enterprise":"$5"}},
+                {"id":"id_1777370766066_piwliuf6t","name":"Dependent Filter","values":{"free":"$10","pro":"$10","advanced":"$10","enterprise":"$10"}},
+                {"id":"id_1777370953945_fpikeliv7","name":"Semantic Search","values":{"free":"$10","pro":"$10","advanced":"$10","enterprise":"$10"}}
+            ]
+        },
+        {
+            "id": "id_1777370329385_yc1s10gxj",
+            "name": "Integrations",
+            "collapsed": false,
+            "rows": [
+                {"id":"id_1777370342746_29vj0h3cp","name":"Judge.me / Yotpo / Reviews","values":{"free":true,"pro":true,"advanced":true,"enterprise":true}},
+                {"id":"id_1777370347330_70yzbjxg1","name":"OPTIS Swatch","values":{"free":true,"pro":true,"advanced":true,"enterprise":true}}
             ]
         }
     ]
 };
 
 // =============================================
-// APP STATE
+// DATA FUNCTIONS
 // =============================================
-let appData = null;
-let hasUnsavedChanges = false;
-let currentEditSection = null;
-
-// =============================================
-// DATA FUNCTIONS - FIXED SAVING LOGIC
-// =============================================
-
 function loadData() {
-    console.log('[LOAD] Attempting to load data...');
+    console.log('[LOAD] Loading...');
     try {
         const stored = localStorage.getItem(STORAGE_KEY);
-        console.log('[LOAD] Raw stored value:', stored ? 'EXISTS (' + stored.substring(0, 50) + '...)' : 'NULL');
-        
         if (stored) {
-            const parsed = JSON.parse(stored);
-            console.log('[LOAD] Parsed successfully, plans count:', parsed.plans?.length);
-            appData = parsed;
-            
-            // Validate and fix missing fields
-            ensureDataIntegrity();
+            appData = JSON.parse(stored);
+            console.log('[LOAD] Loaded from storage');
+            ensureIntegrity();
             return;
         }
-    } catch (e) {
-        console.error('[LOAD] Error loading:', e);
-    }
-    
-    // Use default if nothing saved or error
-    console.log('[LOAD] Using default data');
+    } catch(e) { console.error('[LOAD] Error:', e); }
     appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+    console.log('[LOAD] Using defaults');
 }
 
-function ensureDataIntegrity() {
-    // Ensure each plan has features array
-    appData.plans.forEach(plan => {
-        if (!Array.isArray(plan.features)) {
-            plan.features = ['Core features included', 'Email support'];
-        }
+function ensureIntegrity() {
+    appData.plans.forEach(p => {
+        if (!Array.isArray(p.features)) p.features = ['Core features included', 'Email support'];
+        if (!p.priceYearly && p.price !== 'Quote') p.priceYearly = p.price;
+        if (!p.pricePlus) p.pricePlus = p.price === 'Quote' ? 'Quote' : p.price;
+        if (!p.pricePlusYearly) p.pricePlusYearly = p.price === 'Quote' ? 'Quote' : p.priceYearly;
     });
-    
-    // Ensure all plan IDs exist in row values
-    const planIds = appData.plans.map(p => p.id);
-    appData.sections.forEach(sec => {
-        sec.rows.forEach(row => {
-            planIds.forEach(pid => {
-                if (!(pid in row.values)) {
-                    row.values[pid] = false;
-                }
-            });
-        });
-    });
+    const pIds = appData.plans.map(p => p.id);
+    appData.sections.forEach(s => s.rows.forEach(r => pIds.forEach(pid => { if (!(pid in r.values)) r.values[pid] = false; })));
 }
 
 function saveData() {
     try {
-        const jsonStr = JSON.stringify(appData);
-        localStorage.setItem(STORAGE_KEY, jsonStr);
-        
-        // Verify save worked
-        const verify = localStorage.getItem(STORAGE_KEY);
-        if (verify === jsonStr) {
-            console.log('[SAVE] Verified successful! Size:', jsonStr.length, 'bytes');
+        const json = JSON.stringify(appData);
+        localStorage.setItem(STORAGE_KEY, json);
+        if (localStorage.getItem(STORAGE_KEY) === json) {
             hasUnsavedChanges = false;
             updateStatus(false);
             document.getElementById('lastSaved').textContent = new Date().toLocaleString();
-            showToast('Changes saved successfully!');
-        } else {
-            console.error('[SAVE] Verification failed!');
-            showToast('Error: Save verification failed');
-        }
-    } catch (e) {
-        console.error('[SAVE] Error:', e);
-        showToast('Error saving: ' + e.message);
-    }
+            showToast('All changes saved!');
+            console.log('[SAVE] Success');
+        } else { showToast('Verification failed!'); }
+    } catch(e) { showToast('Error: ' + e.message); console.error('[SAVE]', e); }
 }
 
-function markUnsaved() {
-    hasUnsavedChanges = true;
-    updateStatus(true);
-}
+function markUnsaved() { hasUnsavedChanges = true; updateStatus(true); }
 
 function updateStatus(unsaved) {
-    const dot = document.getElementById('statusDot');
-    const txt = document.getElementById('statusText');
-    dot.className = 'status-dot ' + (unsaved ? 'unsaved' : 'saved');
-    txt.textContent = unsaved ? 'You have unsaved changes - Click Save!' : 'All changes saved';
+    document.getElementById('statusDot').className = 'status-dot ' + (unsaved ? 'unsaved' : 'saved');
+    document.getElementById('statusText').textContent = unsaved ? 'Unsaved changes - click Save!' : 'All changes saved';
 }
 
 function showToast(msg) {
     document.getElementById('toastMsg').textContent = msg;
-    const toast = document.getElementById('toast');
-    toast.classList.add('show');
-    setTimeout(() => toast.classList.remove('show'), 3000);
+    const t = document.getElementById('toast'); t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3000);
 }
 
-function generateId() {
-    return 'id_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
-}
-
+function gid() { return 'id_' + Date.now() + '_' + Math.random().toString(36).substr(2, 8); }
 function openModal(id) { document.getElementById(id).classList.add('show'); }
 function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+
+function getPlan(id) { return appData.plans.find(p => p.id === id); }
+function getSec(id) { return appData.sections.find(s => s.id === id); }
+function getRow(secId, rowId) { const s = getSec(secId); return s ? s.rows.find(r => r.id === rowId) : null; }
+
+// =============================================
+// TOGGLE FUNCTIONS
+// =============================================
+function setMode(mode) {
+    currentMode = mode;
+    
+    // Update toggle UI
+    const container = document.getElementById('shopifyToggle');
+    const slider = document.getElementById('shopifySlider');
+    const optShopify = document.getElementById('optShopify');
+    const optPlus = document.getElementById('optPlus');
+
+    if (mode === 'plus') {
+        container.classList.add('plus-mode');
+        optShopify.classList.remove('active');
+        optPlus.classList.add('active');
+        slider.style.left = optPlus.offsetLeft - 6 + 'px';
+        slider.style.width = optPlus.offsetWidth + 'px';
+    } else {
+        container.classList.remove('plus-mode');
+        optShopify.classList.add('active');
+        optPlus.classList.remove('active');
+        slider.style.left = optShopify.offsetLeft - 6 + 'px';
+        slider.style.width = optShopify.offsetWidth + 'px';
+    }
+
+    // Update cards visual
+    renderPlanCards();
+}
+
+function setBilling(billing) {
+    currentBilling = billing;
+
+    const container = document.getElementById('billingToggle');
+    const slider = document.getElementById('billingSlider');
+    const optMonthly = document.getElementById('optMonthly');
+    const optYearly = document.getElementById('optYearly');
+    const savingsBadge = document.getElementById('yearlySavings');
+
+    if (billing === 'yearly') {
+        optMonthly.classList.remove('active');
+        optYearly.classList.add('active');
+        slider.style.left = optYearly.offsetLeft - 6 + 'px';
+        slider.style.width = optYearly.offsetWidth + 'px';
+        savingsBadge.style.display = 'inline-block';
+    } else {
+        optMonthly.classList.add('active');
+        optYearly.classList.remove('active');
+        slider.style.left = optMonthly.offsetLeft - 6 + 'px';
+        slider.style.width = optMonthly.offsetWidth + 'px';
+        savingsBadge.style.display = 'none';
+    }
+
+    renderPlanCards();
+}
+
+function getDisplayPrice(plan) {
+    if (currentMode === 'plus') {
+        return currentBilling === 'yearly' ? (plan.pricePlusYearly || plan.pricePlus || plan.price) : (plan.pricePlus || plan.price);
+    } else {
+        return currentBilling === 'yearly' ? (plan.priceYearly || plan.price) : plan.price;
+    }
+}
+
+function getOriginalPrice(plan) {
+    if (currentBilling === 'yearly') {
+        if (currentMode === 'plus') return plan.pricePlus || plan.price;
+        return plan.price;
+    }
+    return null; // No original price shown for monthly
+}
+
+// Initialize toggle positions after DOM ready
+function initToggles() {
+    // Shopify toggle
+    const shopifyOpt = document.getElementById('optShopify');
+    const shopifySlider = document.getElementById('shopifySlider');
+    shopifySlider.style.width = shopifyOpt.offsetWidth + 'px';
+    shopifySlider.style.left = shopifyOpt.offsetLeft - 6 + 'px';
+
+    // Billing toggle
+    const monthlyOpt = document.getElementById('optMonthly');
+    const billingSlider = document.getElementById('billingSlider');
+    billingSlider.style.width = monthlyOpt.offsetWidth + 'px';
+    billingSlider.style.left = monthlyOpt.offsetLeft - 6 + 'px';
+}
 
 // =============================================
 // RENDER PLAN CARDS
@@ -698,144 +908,103 @@ function renderPlanCards() {
     const container = document.getElementById('planCardsContainer');
     container.innerHTML = '';
 
-    appData.plans.forEach((plan, idx) => {
+    appData.plans.forEach(plan => {
         const card = document.createElement('div');
-        card.className = 'plan-card' + (plan.featured ? ' featured' : '');
+        card.className = 'plan-card' + (plan.featured ? ' featured' : '') + (currentMode === 'plus' ? ' plus-active' : '');
         card.dataset.planId = plan.id;
 
-        // Build features HTML with drag handles
-        let featuresHtml = '';
-        plan.features.forEach((feat, fIdx) => {
-            featuresHtml += `
-                <div class="card-feature-item" draggable="true" 
-                     data-plan-id="${plan.id}" data-feat-index="${fIdx}">
-                    <span class="drag-handle">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-                            <circle cx="9" cy="6" r="2"/><circle cx="15" cy="6" r="2"/>
-                            <circle cx="9" cy="12" r="2"/><circle cx="15" cy="12" r="2"/>
-                            <circle cx="9" cy="18" r="2"/><circle cx="15" cy="18" r="2"/>
-                        </svg>
+        const displayPrice = getDisplayPrice(plan);
+        const originalPrice = getOriginalPrice(plan);
+        const isYearly = currentBilling === 'yearly';
+        const isQuote = displayPrice.toLowerCase().includes('quote');
+
+        let featsHtml = '';
+        plan.features.forEach((f, i) => {
+            featsHtml += `
+                <div class="card-feature-item" draggable="true" data-pid="${plan.id}" data-fi="${i}">
+                    <span class="drag-handle"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="5" r="2"/><circle cx="15" cy="5" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="9" cy="19" r="2"/><circle cx="15" cy="19" r="2"/></svg></span>
+                    <svg width="16" height="16" fill="none" stroke="${currentMode==='plus'?'var(--plus-color)':'var(--accent)'}" stroke-width="2.5" viewBox="0 0 24 24" style="flex-shrink:0"><path d="M5 13l4 4L19 7"/></svg>
+                    <span class="editable feature-text" contenteditable="true" data-pid="${plan.id}" data-fi="${i}">${f}</span>
+                    <span class="feat-actions">
+                        <button class="card-feat-btn del" title="Remove" data-pid="${plan.id}" data-fi="${i}"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"/></svg></button>
                     </span>
-                    <svg width="16" height="16" fill="none" stroke="var(--accent)" stroke-width="2" viewBox="0 0 24 24" style="flex-shrink:0">
-                        <path d="M5 13l4 4L19 7"/>
-                    </svg>
-                    <span class="editable feature-text" contenteditable="true" 
-                          data-plan-id="${plan.id}" data-feat-index="${fIdx}">${feat}</span>
-                    <button class="delete-feat-btn" data-plan-id="${plan.id}" data-feat-index="${fIdx}" title="Remove this feature">
-                        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"/></svg>
-                    </button>
                 </div>`;
         });
 
         card.innerHTML = `
-            ${plan.featured ? '<div class="featured-badge">Recommended</div>' : ''}
-            <div style="position:absolute;top:16px;right:16px;display:flex;gap:6px;">
-                <button class="btn-icon delete-plan-btn" data-plan-id="${plan.id}" title="Delete plan">
-                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
-                </button>
+            ${plan.featured ? '<div class="featured-badge">' + (isYearly ? 'Best Value' : 'Popular') + '</div>' : ''}
+            
+            <div class="plus-indicator">
+                <svg width="12" height="12" fill="currentColor" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                SHOPIFY PLUS PRICING
             </div>
-            <div style="margin-bottom:16px;">
-                <div class="editable plan-name-field" data-plan-id="${plan.id}" data-field="name" contenteditable="true">${plan.name}</div>
+
+            <div style="position:absolute;top:14px;right:14px;"><button class="btn-icon delete-plan-btn" data-pid="${plan.id}" title="Delete plan"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg></button></div>
+            
+            <div style="margin-bottom:14px;">
+                <div class="editable plan-name" data-pid="${plan.id}" data-f="name" contenteditable="true">${plan.name}</div>
             </div>
-            <div style="margin-bottom:8px;">
-                <span class="editable plan-price-field" data-plan-id="${plan.id}" data-field="price" contenteditable="true" style="font-size:36px;font-weight:800;">${plan.price}</span>
-                ${!['Free','Quote','$0'].includes(plan.price) ? '<span style="color:var(--fg-muted);font-size:14px;">/mo</span>' : ''}
+            
+            <div style="margin-bottom:8px;" class="price-display">
+                ${originalPrice && originalPrice !== displayPrice && !isQuote ? `<span class="price-original">${originalPrice}</span>` : ''}
+                <span class="price-amount editable plan-price" data-pid="${plan.id}" data-f="${currentMode==='plus'?(isYearly?'pricePlusYearly':'pricePlus'):(isYearly?'priceYearly':'price')}" contenteditable="true">${displayPrice}</span>
+                ${!isQuote ? `<span class="price-period">/${isYearly ? 'year' : 'month'}</span>` : ''}
             </div>
-            <div style="margin-bottom:20px;padding:12px;background:var(--bg-elevated);border-radius:10px;">
-                <span class="editable plan-range-field" data-plan-id="${plan.id}" data-field="range" contenteditable="true" style="font-size:14px;color:var(--fg-secondary);">${plan.range}</span>
+            
+            ${isYearly && !isQuote ? '<div class="yearly-badge">~17% savings vs monthly</div>' : ''}
+            
+            <div style="margin-bottom:18px;padding:10px 14px;background:var(--bg-elevated);border-radius:10px;">
+                <span class="editable plan-range" data-pid="${plan.id}" data-f="range" contenteditable="true" style="font-size:13px;color:var(--fg-secondary);">${plan.range}</span>
             </div>
-            <div style="border-top:1px solid var(--border);padding-top:16px;" id="featuresList-${plan.id}">
-                ${featuresHtml}
-            </div>
-            <button class="btn btn-sm btn-secondary" style="width:100%;margin-top:12px;" onclick="addCardFeature('${plan.id}')">
-                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 4v16m8-8H4"/></svg>
-                Add feature point
-            </button>
+            
+            <div style="border-top:1px solid var(--border);padding-top:14px;" id="feats-${plan.id}">${featsHtml}</div>
+            <button class="btn btn-sm btn-secondary" style="width:100%;margin-top:10px;" onclick="addCardFeat('${plan.id}')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 4v16m8-8H4"/></svg> Add feature point</button>
         `;
         container.appendChild(card);
     });
 
     attachCardEvents();
-    attachCardDragEvents();
+    attachCardDrag();
 }
 
-function addCardFeature(planId) {
-    const plan = appData.plans.find(p => p.id === planId);
-    if (plan) {
-        plan.features.push('New feature');
-        markUnsaved();
-        renderPlanCards();
-        // Focus the new item
-        setTimeout(() => {
-            const items = document.querySelectorAll(`[data-plan-id="${planId}"].card-feature-item`);
-            const lastItem = items[items.length - 1];
-            if (lastItem) {
-                const editable = lastItem.querySelector('.editable');
-                if (editable) editable.focus();
-            }
-        }, 50);
-    }
+function addCardFeat(pid) {
+    const p = getPlan(pid);
+    if (p) { p.features.push('New feature'); markUnsaved(); renderPlanCards(); }
 }
 
 function attachCardEvents() {
-    // Plan field edits
-    document.querySelectorAll('.plan-name-field').forEach(el => {
+    document.querySelectorAll('.plan-name,.plan-price,.plan-price-plus,.plan-price-yearly,.plan-price-plus-yearly,.plan-range').forEach(el => {
         el.addEventListener('blur', function() {
-            const p = getPlan(this.dataset.planId);
-            if (p && p.name !== this.innerText.trim()) {
-                p.name = this.innerText.trim(); markUnsaved(); renderTable();
+            const p = getPlan(this.dataset.pid);
+            if (p && p[this.dataset.f] !== this.innerText.trim()) {
+                p[this.dataset.f] = this.innerText.trim();
+                markUnsaved();
+                if (this.dataset.f.includes('price')) renderPlanCards();
             }
         });
     });
 
-    document.querySelectorAll('.plan-price-field').forEach(el => {
+    document.querySelectorAll('.feature-text').forEach(el => {
         el.addEventListener('blur', function() {
-            const p = getPlan(this.dataset.planId);
-            if (p && p.price !== this.innerText.trim()) {
-                p.price = this.innerText.trim(); markUnsaved(); renderTable();
+            const p = getPlan(this.dataset.pid);
+            if (p && p.features[this.dataset.fi] !== this.innerText.trim()) {
+                p.features[this.dataset.fi] = this.innerText.trim(); markUnsaved();
             }
         });
     });
 
-    document.querySelectorAll('.plan-range-field').forEach(el => {
-        el.addEventListener('blur', function() {
-            const p = getPlan(this.dataset.planId);
-            if (p && p.range !== this.innerText.trim()) {
-                p.range = this.innerText.trim(); markUnsaved();
-            }
-        });
-    });
-
-    // Feature text edit
-    document.querySelectorAll('.card-feature-item .feature-text').forEach(el => {
-        el.addEventListener('blur', function() {
-            const planId = this.dataset.planId;
-            const idx = parseInt(this.dataset.featIndex);
-            const p = getPlan(planId);
-            if (p && p.features[idx] !== this.innerText.trim()) {
-                p.features[idx] = this.innerText.trim(); markUnsaved();
-            }
-        });
-    });
-
-    // Delete feature button
-    document.querySelectorAll('.delete-feat-btn').forEach(btn => {
+    document.querySelectorAll('.card-feat-btn.del').forEach(btn => {
         btn.addEventListener('click', function(e) {
             e.stopPropagation();
-            const planId = this.dataset.planId;
-            const idx = parseInt(this.dataset.featIndex);
-            const p = getPlan(planId);
-            if (p && confirm('Remove this feature point?')) {
-                p.features.splice(idx, 1); markUnsaved(); renderPlanCards();
-            }
+            const p = getPlan(this.dataset.pid);
+            if (p && confirm('Remove?')) { p.features.splice(+this.dataset.fi, 1); markUnsaved(); renderPlanCards(); }
         });
     });
 
-    // Delete plan
     document.querySelectorAll('.delete-plan-btn').forEach(btn => {
         btn.addEventListener('click', function() {
-            const pid = this.dataset.planId;
-            if (confirm('Delete this plan?')) {
+            if (confirm('Delete plan?')) {
+                const pid = this.dataset.pid;
                 appData.plans = appData.plans.filter(p => p.id !== pid);
                 appData.sections.forEach(s => s.rows.forEach(r => delete r.values[pid]));
                 markUnsaved(); renderAll();
@@ -844,438 +1013,341 @@ function attachCardEvents() {
     });
 }
 
-function getPlan(id) { return appData.plans.find(p => p.id === id); }
-
-// =============================================
-// CARD DRAG AND DROP FOR FEATURES
-// =============================================
-function attachCardDragEvents() {
-    const items = document.querySelectorAll('.card-feature-item');
-    
-    items.forEach(item => {
-        item.addEventListener('dragstart', function(e) {
-            this.classList.add('dragging');
-            e.dataTransfer.setData('text/plain', JSON.stringify({
-                type: 'card-feature',
-                planId: this.dataset.planId,
-                index: parseInt(this.dataset.featIndex)
-            }));
+function attachCardDrag() {
+    document.querySelectorAll('.card-feature-item').forEach(item => {
+        item.addEventListener('dragstart', e => {
+            item.classList.add('dragging');
+            e.dataTransfer.setData('text/plain', JSON.stringify({type:'cardfeat',pid:item.dataset.pid,idx:+item.dataset.fi}));
             e.dataTransfer.effectAllowed = 'move';
         });
-
-        item.addEventListener('dragend', function() {
-            this.classList.remove('dragging');
+        item.addEventListener('dragend', () => {
+            item.classList.remove('dragging');
             document.querySelectorAll('.card-feature-item').forEach(i => i.classList.remove('drag-over'));
         });
-
-        item.addEventListener('dragover', function(e) {
+        item.addEventListener('dragover', e => {
             e.preventDefault();
-            e.dataTransfer.dropEffect = 'move';
-            const dragging = document.querySelector('.card-feature-item.dragging');
-            if (dragging && dragging !== this) {
-                this.classList.add('drag-over');
-            }
+            if (document.querySelector('.card-feature-item.dragging') && !item.classList.contains('dragging')) item.classList.add('drag-over');
         });
-
-        item.addEventListener('dragleave', function() {
-            this.classList.remove('drag-over');
-        });
-
-        item.addEventListener('drop', function(e) {
-            e.preventDefault();
-            this.classList.remove('drag-over');
-            
+        item.addEventListener('dragleave', () => item.classList.remove('drag-over'));
+        item.addEventListener('drop', e => {
+            e.preventDefault(); item.classList.remove('drag-over');
             try {
-                const data = JSON.parse(e.dataTransfer.getData('text/plain'));
-                if (data.type === 'card-feature') {
-                    const plan = getPlan(data.planId);
-                    if (plan) {
-                        const fromIdx = data.index;
-                        const toIdx = parseInt(this.dataset.featIndex);
-                        
-                        if (fromIdx !== toIdx) {
-                            const [moved] = plan.features.splice(fromIdx, 1);
-                            plan.features.splice(toIdx, 0, moved);
-                            markUnsaved();
-                            renderPlanCards();
-                        }
+                const d = JSON.parse(e.dataTransfer.getData('text/plain'));
+                if (d.type === 'cardfeat') {
+                    const p = getPlan(d.pid);
+                    if (p) {
+                        const from = d.idx, to = +item.dataset.fi;
+                        if (from !== to) { const [mv] = p.features.splice(from, 1); p.features.splice(to, 0, mv); markUnsaved(); renderPlanCards(); }
                     }
                 }
-            } catch(err) {
-                console.error('Drop error:', err);
-            }
+            } catch(err) {}
         });
     });
 }
 
 // =============================================
-// RENDER TABLE WITH DRAG HANDLES
+// RENDER TABLE
 // =============================================
 function renderTable() {
-    const thead = document.getElementById('tableHead');
-    thead.innerHTML = '<th style="min-width:60px;"></th><th style="min-width:260px;">Feature</th>';
-    appData.plans.forEach(plan => {
-        thead.innerHTML += `<th>${plan.name}<br><small style="font-weight:400;opacity:0.7">${plan.price}</small></th>`;
-    });
-    thead.innerHTML += '<th style="width:44px;"></th>';
+    const th = document.getElementById('tableHead');
+    th.innerHTML = '<th style="min-width:44px;"></th><th style="min-width:260px;">Feature</th>';
+    appData.plans.forEach(p => th.innerHTML += `<th>${p.name}<br><small style="font-weight:400;opacity:0.7">${getDisplayPrice(p)}${currentBilling==='yearly'?'/yr':''}</small></th>`);
+    th.innerHTML += '<th style="width:80px;text-align:center;">Actions</th>';
 
-    const tbody = document.getElementById('tableBody');
-    tbody.innerHTML = '';
+    const tb = document.getElementById('tableBody');
+    tb.innerHTML = '';
 
-    appData.sections.forEach(section => {
-        // Section header
-        const secRow = document.createElement('tr');
-        secRow.className = 'section-header-row';
-        secRow.innerHTML = `
+    appData.sections.forEach((sec, sIdx) => {
+        const sr = document.createElement('tr');
+        sr.className = 'section-header-row'; sr.draggable = true;
+        sr.dataset.secId = sec.id; sr.dataset.secIdx = sIdx;
+        sr.innerHTML = `
             <td colspan="${appData.plans.length + 3}">
                 <div style="display:flex;align-items:center;justify-content:space-between;">
-                    <div style="display:flex;align-items:center;gap:10px;cursor:pointer;" onclick="toggleSection('${section.id}')">
-                        <svg class="chevron-icon ${section.collapsed ? '' : 'open'}" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg>
-                        <span class="editable section-name-edit" data-section-id="${section.id}" contenteditable="true">${section.name}</span>
+                    <div style="display:flex;align-items:center;gap:10px;cursor:grab;" onclick="toggleSec('${sec.id}')">
+                        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" class="chevron-icon ${sec.collapsed?'':'open'}"><path d="M19 9l-7 7-7-7"/></svg>
+                        <span class="editable sec-name" data-sid="${sec.id}" contenteditable="true">${sec.name}</span>
                     </div>
                     <div style="display:flex;align-items:center;gap:8px;">
-                        <button class="btn-icon add add-row-btn" data-section-id="${section.id}"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 4v16m8-8H4"/></svg></button>
-                        <button class="btn-icon delete-section-btn" data-section-id="${section.id}"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg></button>
-                        <span style="font-size:12px;color:var(--fg-muted);">${section.rows.length} items</span>
+                        <button class="btn-icon add add-row-btn" data-sid="${sec.id}"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 4v16m8-8H4"/></svg></button>
+                        <button class="btn-icon delete-section-btn" data-sid="${sec.id}"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg></button>
+                        <span style="font-size:11px;color:var(--fg-muted);background:var(--bg-card);padding:3px 8px;border-radius:10px;">${sec.rows.length} items</span>
                     </div>
                 </div>
-            </td>
-        `;
-        tbody.appendChild(secRow);
+            </td>`;
+        tb.appendChild(sr);
 
-        // Rows with drag handles
-        if (!section.collapsed) {
-            section.rows.forEach((row, rowIdx) => {
+        if (!sec.collapsed) {
+            sec.rows.forEach((row, rIdx) => {
                 const tr = document.createElement('tr');
-                tr.className = 'feature-row';
-                tr.draggable = true;
-                tr.dataset.rowId = row.id;
-                tr.dataset.sectionId = section.id;
-                tr.dataset.rowIndex = rowIdx;
+                tr.className = 'feature-row'; tr.draggable = true;
+                tr.dataset.rowId = row.id; tr.dataset.secId = sec.id; tr.dataset.rIdx = rIdx;
 
-                // Drag handle cell
-                let cells = `
-                    <td class="drag-handle-cell">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                            <circle cx="9" cy="5" r="2"/><circle cx="15" cy="5" r="2"/>
-                            <circle cx="9" cy="12" r="2"/><circle cx="15" cy="12" r="2"/>
-                            <circle cx="9" cy="19" r="2"/><circle cx="15" cy="19" r="2"/>
-                        </svg>
-                    </td>
-                    <td><span class="editable row-name-edit" data-row-id="${row.id}" data-section-id="${section.id}" contenteditable="true">${row.name}</span></td>
-                `;
+                let html = `<td class="drag-handle-cell"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="5" r="2"/><circle cx="15" cy="5" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="9" cy="19" r="2"/><circle cx="15" cy="19" r="2"/></svg></td>
+                    <td><span class="editable row-name" data-rid="${row.id}" data-sid="${sec.id}" contenteditable="true">${row.name}</span></td>`;
                 
-                appData.plans.forEach(plan => {
-                    cells += `<td style="text-align:center;">${renderCell(row.values[plan.id], row.id, plan.id, section.id)}</td>`;
-                });
+                appData.plans.forEach(p => html += `<td style="text-align:center;">${renderCell(row.values[p.id], row.id, p.id, sec.id)}</td>`);
                 
-                cells += `<td style="text-align:center;"><button class="btn-icon delete-row-btn" data-row-id="${row.id}" data-section-id="${section.id}"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"/></svg></button></td>`;
-                
-                tr.innerHTML = cells;
-                tbody.appendChild(tr);
+                html += `<td style="text-align:center;">
+                    <div style="display:inline-flex;gap:4px;">
+                        <button class="row-action-btn edit-btn" data-rid="${row.id}" data-sid="${sec.id}" title="Edit row values"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg></button>
+                        <button class="row-action-btn del-btn" data-rid="${row.id}" data-sid="${sec.id}" title="Delete row"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg></button>
+                    </div>
+                </td>`;
+                tr.innerHTML = html;
+                tb.appendChild(tr);
             });
         }
     });
 
     attachTableEvents();
-    attachTableDragEvents();
+    attachTableDrag();
+    attachSectionDrag();
 }
 
-function renderCell(value, rowId, planKey, sectionId) {
-    if (typeof value === 'boolean') {
-        return `<span class="check-cell ${value ? 'yes' : 'no'}" data-row-id="${rowId}" data-plan-key="${planKey}" data-section-id="${sectionId}">${value ? '✓' : '✗'}</span>`;
-    } else if (typeof value === 'string') {
-        const isAddon = value.toLowerCase().includes('add-on');
-        const cls = isAddon ? 'addon-cell' : 'text-cell';
-        return `<span class="${cls} editable cell-value-edit" contenteditable="true" data-row-id="${rowId}" data-plan-key="${planKey}" data-section-id="${sectionId}">${value}</span>`;
+function renderCell(val, rid, pk, sid) {
+    if (typeof val === 'boolean') return `<span class="check-cell ${val?'yes':'no'}" data-rid="${rid}" data-pk="${pk}" data-sid="${sid}">${val?'✓':'✗'}</span>`;
+    if (typeof val === 'string') {
+        const isAddon = val.toLowerCase().includes('add-on');
+        return `<span class="${isAddon?'addon-cell':'text-cell'} editable cell-val" contenteditable="true" data-rid="${rid}" data-pk="${pk}" data-sid="${sid}">${val}</span>`;
     }
     return '';
 }
+
+function toggleSec(sid) { const s = getSec(sid); if (s) { s.collapsed = !s.collapsed; renderTable(); } }
 
 // =============================================
 // TABLE EVENTS
 // =============================================
 function attachTableEvents() {
-    // Section name edit
-    document.querySelectorAll('.section-name-edit').forEach(el => {
-        el.addEventListener('blur', function() {
-            const sec = getSection(this.dataset.sectionId);
-            if (sec && sec.name !== this.innerText.trim()) {
-                sec.name = this.innerText.trim(); markUnsaved();
-            }
-        });
-    });
+    document.querySelectorAll('.sec-name').forEach(el => el.addEventListener('blur', function() {
+        const s = getSec(this.dataset.sid);
+        if (s && s.name !== this.innerText.trim()) { s.name = this.innerText.trim(); markUnsaved(); }
+    }));
 
-    // Row name edit
-    document.querySelectorAll('.row-name-edit').forEach(el => {
-        el.addEventListener('blur', function() {
-            const sec = getSection(this.dataset.sectionId);
-            if (sec) {
-                const row = sec.rows.find(r => r.id === this.dataset.rowId);
-                if (row && row.name !== this.innerText.trim()) {
-                    row.name = this.innerText.trim(); markUnsaved();
-                }
-            }
-        });
-    });
+    document.querySelectorAll('.row-name').forEach(el => el.addEventListener('blur', function() {
+        const r = getRow(this.dataset.sid, this.dataset.rid);
+        if (r && r.name !== this.innerText.trim()) { r.name = this.innerText.trim(); markUnsaved(); }
+    }));
 
-    // Cell value edit
-    document.querySelectorAll('.cell-value-edit').forEach(el => {
-        el.addEventListener('blur', function() {
-            const sec = getSection(this.dataset.sectionId);
-            if (sec) {
-                const row = sec.rows.find(r => r.id === this.dataset.rowId);
-                if (row && row.values[this.dataset.planKey] !== this.innerText.trim()) {
-                    row.values[this.dataset.planKey] = this.innerText.trim(); markUnsaved();
-                }
-            }
-        });
-    });
+    document.querySelectorAll('.cell-val').forEach(el => el.addEventListener('blur', function() {
+        const r = getRow(this.dataset.sid, this.dataset.rid);
+        if (r && r.values[this.dataset.pk] !== this.innerText.trim()) { r.values[this.dataset.pk] = this.innerText.trim(); markUnsaved(); }
+    }));
 
-    // Check toggle
-    document.querySelectorAll('.check-cell').forEach(el => {
-        el.addEventListener('click', function() {
-            const sec = getSection(this.dataset.sectionId);
-            if (sec) {
-                const row = sec.rows.find(r => r.id === this.dataset.rowId);
-                if (row) {
-                    row.values[this.dataset.planKey] = !row.values[this.dataset.planKey];
-                    markUnsaved(); renderTable();
-                }
-            }
-        });
-    });
+    document.querySelectorAll('.check-cell').forEach(el => el.addEventListener('click', function() {
+        const r = getRow(this.dataset.sid, this.dataset.rid);
+        if (r) { r.values[this.dataset.pk] = !r.values[this.dataset.pk]; markUnsaved(); renderTable(); }
+    }));
 
-    // Add row
-    document.querySelectorAll('.add-row-btn').forEach(btn => {
-        btn.addEventListener('click', () => openRowModal(btn.dataset.sectionId));
-    });
+    document.querySelectorAll('.edit-btn').forEach(btn => btn.addEventListener('click', () => openEditRowModal(btn.dataset.sid, btn.dataset.rid)));
 
-    // Delete row
-    document.querySelectorAll('.delete-row-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-            if (confirm('Delete this row?')) {
-                const sec = getSection(btn.dataset.sectionId);
-                if (sec) {
-                    sec.rows = sec.rows.filter(r => r.id !== btn.dataset.rowId);
-                    markUnsaved(); renderTable();
-                }
-            }
-        });
-    });
+    document.querySelectorAll('.del-btn').forEach(btn => btn.addEventListener('click', function() {
+        if (confirm('Delete?')) { const s = getSec(this.dataset.sid); if (s) { s.rows = s.rows.filter(r => r.id !== this.dataset.rid); markUnsaved(); renderTable(); }}
+    }));
 
-    // Delete section
-    document.querySelectorAll('.delete-section-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-            if (confirm('Delete entire section?')) {
-                appData.sections = appData.sections.filter(s => s.id !== btn.dataset.sectionId);
-                markUnsaved(); renderTable();
-            }
-        });
-    });
-}
+    document.querySelectorAll('.add-row-btn').forEach(btn => btn.addEventListener('click', () => openAddRowModal(btn.dataset.sid)));
 
-function getSection(id) { return appData.sections.find(s => s.id === id); }
-
-function toggleSection(secId) {
-    const sec = getSection(secId);
-    if (sec) { sec.collapsed = !sec.collapsed; renderTable(); }
+    document.querySelectorAll('.delete-section-btn').forEach(btn => btn.addEventListener('click', () => {
+        if (confirm('Delete section?')) { appData.sections = appData.sections.filter(s => s.id !== btn.dataset.sid); markUnsaved(); renderTable(); }
+    }));
 }
 
 // =============================================
-// TABLE ROW DRAG AND DROP
+// EDIT ROW MODAL
 // =============================================
-function attachTableDragEvents() {
-    const rows = document.querySelectorAll('.feature-row');
-    
-    rows.forEach(row => {
-        row.addEventListener('dragstart', function(e) {
-            this.classList.add('dragging');
-            e.dataTransfer.setData('text/plain', JSON.stringify({
-                type: 'table-row',
-                rowId: this.dataset.rowId,
-                sectionId: this.dataset.sectionId,
-                fromIndex: parseInt(this.dataset.rowIndex)
-            }));
-            e.dataTransfer.effectAllowed = 'move';
-        });
+function openEditRowModal(secId, rowId) {
+    currentEditingRowId = rowId;
+    const row = getRow(secId, rowId);
+    if (!row) return;
 
-        row.addEventListener('dragend', function() {
-            this.classList.remove('dragging');
-            document.querySelectorAll('.feature-row').forEach(r => {
-                r.style.background = '';
-            });
-        });
+    document.getElementById('editRowTitle').textContent = 'Edit: ' + row.name;
+    document.getElementById('editRowNameInput').value = row.name;
 
-        row.addEventListener('dragover', function(e) {
-            e.preventDefault();
-            const dragging = document.querySelector('.feature-row.dragging');
-            if (dragging && dragging !== this) {
-                this.style.background = 'var(--accent-light)';
-            }
-        });
+    const c = document.getElementById('editRowValuesContainer');
+    c.innerHTML = '';
 
-        row.addEventListener('dragleave', function() {
-            this.style.background = '';
-        });
-
-        row.addEventListener('drop', function(e) {
-            e.preventDefault();
-            this.style.background = '';
-            
-            try {
-                const data = JSON.parse(e.dataTransfer.getData('text/plain'));
-                if (data.type === 'table-row' && data.sectionId === this.dataset.sectionId) {
-                    const sec = getSection(data.sectionId);
-                    if (sec) {
-                        const fromIdx = data.fromIndex;
-                        const toIdx = parseInt(this.dataset.rowIndex);
-                        
-                        if (fromIdx !== toIdx) {
-                            const [moved] = sec.rows.splice(fromIdx, 1);
-                            sec.rows.splice(toIdx, 0, moved);
-                            markUnsaved();
-                            renderTable();
-                        }
-                    }
-                }
-            } catch(err) {
-                console.error('Drop error:', err);
-            }
-        });
-    });
-}
-
-// =============================================
-// MODAL HANDLERS
-// =============================================
-function openRowModal(sectionId) {
-    currentEditSection = sectionId;
-    document.getElementById('rowModalTitle').textContent = 'Add New Feature';
-    document.getElementById('rowNameInput').value = '';
-
-    const container = document.getElementById('rowValuesContainer');
-    container.innerHTML = '<p style="font-size:13px;color:var(--fg-secondary);margin-bottom:12px;">Set value for each plan:</p>';
-    
     appData.plans.forEach(plan => {
-        container.innerHTML += `
-            <div class="form-group">
-                <label class="form-label">${plan.name}</label>
-                <select class="form-input form-select row-val-type" data-plan-id="${plan.id}">
-                    <option value="true">✓ Included</option>
-                    <option value="false">✗ Not Available</option>
-                    <option value="text">Text Value</option>
-                    <option value="addon">Add-on</option>
+        const curVal = row.values[plan.id];
+        let typeVal = 'false', textVal = '';
+        if (curVal === true) typeVal = 'true';
+        else if (curVal === false) typeVal = 'false';
+        else if (typeof curVal === 'string') {
+            typeVal = curVal.toLowerCase().includes('add-on') ? 'addon' : 'text';
+            textVal = curVal;
+        }
+
+        c.innerHTML += `
+            <div class="edit-plan-value">
+                <label>${plan.name} (${getDisplayPrice(plan)})</label>
+                <select class="form-input form-select edit-val-type" data-pid="${plan.id}" style="margin-top:6px;">
+                    <option value="true" ${typeVal==='true'?'selected':''}>✓ Yes</option>
+                    <option value="false" ${typeVal==='false'?'selected':''}>✗ No</option>
+                    <option value="text" ${typeVal==='text'?'selected':''}>Text Value</option>
+                    <option value="addon" ${typeVal==='addon'?'selected':''}>Add-on ($)</option>
                 </select>
-                <input type="text" class="form-input row-val-text" data-plan-id="${plan.id}" placeholder="Enter text..." style="display:none;margin-top:8px;">
-            </div>
-        `;
+                <input type="text" class="form-input edit-val-text" data-pid="${plan.id}" value="${textVal}" placeholder="Value..." style="margin-top:6px;${(typeVal!=='text'&&typeVal!=='addon')?'display:none;':''}">
+            </div>`;
     });
 
-    container.querySelectorAll('.row-val-type').forEach(sel => {
-        sel.addEventListener('change', function() {
-            const txt = container.querySelector(`.row-val-text[data-plan-id="${this.dataset.planId}"]`);
-            txt.style.display = (this.value === 'text' || this.value === 'addon') ? 'block' : 'none';
+    c.querySelectorAll('.edit-val-type').forEach(sel => sel.addEventListener('change', function() {
+        c.querySelector(`.edit-val-text[data-pid="${this.dataset.pid}"]`).style.display = (this.value==='text'||this.value==='addon') ? 'block' : 'none';
+    }));
+
+    openModal('editRowModal');
+}
+
+document.getElementById('saveEditRowBtn').addEventListener('click', function() {
+    const newName = document.getElementById('editRowNameInput').value.trim();
+    if (!newName) { alert('Name required'); return; }
+    let targetRow = null;
+    appData.sections.forEach(s => { const r = s.rows.find(row => row.id === currentEditingRowId); if (r) targetRow = r; });
+    if (targetRow) {
+        targetRow.name = newName;
+        document.querySelectorAll('#editRowValuesContainer .edit-val-type').forEach(sel => {
+            const pid = sel.dataset.pid;
+            if (sel.value === 'true') targetRow.values[pid] = true;
+            else if (sel.value === 'false') targetRow.values[pid] = false;
+            else { const inp = document.querySelector(`#editRowValuesContainer .edit-val-text[data-pid="${pid}"]`); targetRow.values[pid] = inp.value || sel.value; }
         });
-    });
+        closeModal('editRowModal'); markUnsaved(); renderTable();
+    }
+});
 
+// =============================================
+// ADD ROW MODAL
+// =============================================
+function openAddRowModal(secId) {
+    currentEditSection = secId;
+    document.getElementById('rowNameInput').value = '';
+    const c = document.getElementById('rowValuesContainer');
+    c.innerHTML = '';
+    appData.plans.forEach(p => c.innerHTML += `
+        <div class="edit-plan-value">
+            <label>${p.name}</label>
+            <select class="form-input form-select row-val-type" data-pid="${p.id}" style="margin-top:6px;">
+                <option value="true">✓ Yes</option>
+                <option value="false" selected>✗ No</option>
+                <option value="text">Text</option>
+                <option value="addon">Add-on ($)</option>
+            </select>
+            <input type="text" class="form-input row-val-text" data-pid="${p.id}" placeholder="Value..." style="margin-top:6px;display:none;">
+        </div>`);
+    c.querySelectorAll('.row-val-type').forEach(sel => sel.addEventListener('change', function() {
+        c.querySelector(`.row-val-text[data-pid="${this.dataset.pid}"]`).style.display = (this.value==='text'||this.value==='addon') ? 'block' : 'none';
+    }));
     openModal('rowModal');
 }
 
 document.getElementById('saveRowBtn').addEventListener('click', function() {
     const name = document.getElementById('rowNameInput').value.trim();
-    if (!name) { alert('Please enter a feature name'); return; }
-
-    const sec = getSection(currentEditSection);
+    if (!name) { alert('Name required'); return; }
+    const sec = getSec(currentEditSection);
     if (!sec) return;
-
     const values = {};
-    document.querySelectorAll('.row-val-type').forEach(sel => {
-        const pid = sel.dataset.planId;
-        if (sel.value === 'true') values[pid] = true;
-        else if (sel.value === 'false') values[pid] = false;
-        else {
-            const txt = document.querySelector(`.row-val-text[data-plan-id="${pid}"]`);
-            values[pid] = txt.value || sel.value;
-        }
+    document.querySelectorAll('#rowValuesContainer .row-val-type').forEach(sel => {
+        if (sel.value === 'true') values[sel.dataset.pid] = true;
+        else if (sel.value === 'false') values[sel.dataset.pid] = false;
+        else { const inp = document.querySelector(`#rowValuesContainer .row-val-text[data-pid="${sel.dataset.pid}"]`); values[sel.dataset.pid] = inp.value || sel.value; }
     });
-
-    sec.rows.push({ id: generateId(), name, values });
-    closeModal('rowModal');
-    markUnsaved();
-    renderTable();
+    sec.rows.push({ id: gid(), name, values });
+    closeModal('rowModal'); markUnsaved(); renderTable();
 });
 
+// =============================================
+// SECTION & PLAN MODALS
+// =============================================
 document.getElementById('saveSectionBtn').addEventListener('click', function() {
-    const name = document.getElementById('sectionNameInput').value.trim();
-    if (!name) { alert('Please enter a section name'); return; }
-
-    appData.sections.push({ id: generateId(), name, collapsed: false, rows: [] });
-    closeModal('sectionModal');
-    markUnsaved();
-    renderTable();
+    const n = document.getElementById('sectionNameInput').value.trim();
+    if (!n) { alert('Name required'); return; }
+    appData.sections.push({ id: gid(), name: n, collapsed: false, rows: [] });
+    closeModal('sectionModal'); markUnsaved(); renderTable();
 });
 
 document.getElementById('savePlanBtn').addEventListener('click', function() {
-    const name = document.getElementById('planNameInput').value.trim();
-    const price = document.getElementById('planPriceInput').value.trim();
-    const range = document.getElementById('planRangeInput').value.trim();
-    const featured = document.getElementById('planFeaturedCheck').checked;
-
-    if (!name || !price) { alert('Please enter name and price'); return; }
-
-    const planId = name.toLowerCase().replace(/[^a-z0-9]/g, '_');
-    appData.plans.push({ id: planId, name, price, range, featured, features: ['Core features included', 'Email support'] });
-
-    appData.sections.forEach(sec => {
-        sec.rows.forEach(row => { row.values[planId] = false; });
-    });
-
-    closeModal('planModal');
-    markUnsaved();
-    renderAll();
+    const n = document.getElementById('planNameInput').value.trim();
+    const pr = document.getElementById('planPriceInput').value.trim();
+    const pry = document.getElementById('planPriceYearlyInput').value.trim();
+    const pp = document.getElementById('planPricePlusInput').value.trim();
+    const ppy = document.getElementById('planPricePlusYearlyInput').value.trim();
+    const rg = document.getElementById('planRangeInput').value.trim();
+    const ft = document.getElementById('planFeaturedCheck').checked;
+    if (!n || !pr) { alert('Name & monthly price required'); return; }
+    const pid = n.toLowerCase().replace(/[^a-z0-9]/g,'_');
+    appData.plans.push({ id: pid, name: n, price: pr, priceYearly: pry||pr, pricePlus: pp||pr, pricePlusYearly: ppy||(pry||pr), range: rg, featured: ft, features: ['Core features included','Email support'] });
+    appData.sections.forEach(s => s.rows.forEach(r => r.values[pid] = false));
+    closeModal('planModal'); markUnsaved(); renderAll();
 });
+
+// =============================================
+// DRAG & DROP
+// =============================================
+function attachTableDrag() {
+    const rows = document.querySelectorAll('.feature-row');
+    rows.forEach(row => {
+        row.addEventListener('dragstart', e => {
+            row.classList.add('dragging');
+            e.dataTransfer.setData('text/plain', JSON.stringify({type:'tablerow',rowId:row.dataset.rowId,fromSecId:row.dataset.secId,fromIdx:+row.dataset.rIdx}));
+            e.dataTransfer.effectAllowed = 'move';
+        });
+        row.addEventListener('dragend', () => { row.classList.remove('dragging'); document.querySelectorAll('.feature-row').forEach(r => r.classList.remove('drop-target')); document.querySelectorAll('.section-header-row').forEach(s => s.classList.remove('drop-target-above','drop-target-below')); });
+        row.addEventListener('dragover', e => { e.preventDefault(); const d = document.querySelector('.feature-row.dragging'); if (d && d !== row) row.classList.add('drop-target'); });
+        row.addEventListener('dragleave', () => row.classList.remove('drop-target'));
+        row.addEventListener('drop', e => { e.preventDefault(); row.classList.remove('drop-target'); try { const d = JSON.parse(e.dataTransfer.getData('text/plain')); if (d.type === 'tablerow') moveRowToPosition(d.fromSecId,d.rowId,row.dataset.secId,+row.dataset.rIdx); } catch(err){} });
+    });
+    document.querySelectorAll('.section-header-row').forEach(sh => {
+        sh.addEventListener('dragover', e => { e.preventDefault(); if (document.querySelector('.feature-row.dragging')) sh.classList.add('drop-target-below'); });
+        sh.addEventListener('dragleave', () => sh.classList.remove('drop-target-below'));
+        sh.addEventListener('drop', e => { e.preventDefault(); sh.classList.remove('drop-target-below'); try { const d = JSON.parse(e.dataTransfer.getData('text/plain')); if (d.type === 'tablerow') moveRowToPosition(d.fromSecId,d.rowId,sh.dataset.secId,0); } catch(err){} });
+    });
+}
+
+function moveRowToPosition(fromSecId, rowId, toSecId, toIndex) {
+    if (fromSecId === toSecId) {
+        const sec = getSec(fromSecId); if (!sec) return;
+        const fi = sec.rows.findIndex(r => r.id === rowId); if (fi===-1 || fi===toIndex) return;
+        const [mv] = sec.rows.splice(fi,1); sec.rows.splice(toIndex,0,mv);
+    } else {
+        const fs = getSec(fromSecId), ts = getSec(toSecId); if(!fs||!ts)return;
+        const idx = fs.rows.findIndex(r=>r.id===rowId); if(idx===-1)return;
+        const [mv]=fs.rows.splice(idx,1); ts.rows.splice(toIndex,0,mv);
+    }
+    markUnsaved(); renderTable();
+}
+
+function attachSectionDrag() {
+    const headers = document.querySelectorAll('.section-header-row');
+    headers.forEach(h => {
+        h.addEventListener('dragstart', e => { h.classList.add('dragging'); e.dataTransfer.setData('text/plain',JSON.stringify({type:'section',secId:h.dataset.secId,fromIdx:+h.dataset.secIdx})); e.dataTransfer.effectAllowed='move'; });
+        h.addEventListener('dragend', () => headers.forEach(x=>x.classList.remove('dragging','drop-target-above','drop-target-below')));
+        h.addEventListener('dragover', e => { e.preventDefault(); const d=document.querySelector('.section-header-row.dragging'); if(d&&d!==h){const rect=h.getBoundingClientRect(); const mid=rect.top+rect.height/2; if(e.clientY<mid){h.classList.add('drop-target-above');h.classList.remove('drop-target-below')}else{h.classList.add('drop-target-below');h.classList.remove('drop-target-above')}}});
+        h.addEventListener('dragleave',()=>h.classList.remove('drop-target-above','drop-target-below'));
+        h.addEventListener('drop', e=>{e.preventDefault();h.classList.remove('drop-target-above','drop-target-below');try{const d=JSON.parse(e.dataTransfer.getData('text/plain'));if(d.type==='section'){const ti=+h.dataset.secIdx;if(d.fromIdx!==ti){const[mv]=appData.sections.splice(d.fromIdx,1);appData.sections.splice(ti,0,mv);markUnsaved();renderTable()}}}catch(err){}});
+    });
+}
 
 // =============================================
 // BUTTONS
 // =============================================
-document.getElementById('addPlanBtn').addEventListener('click', () => openModal('planModal'));
-document.getElementById('addSectionBtn').addEventListener('click', () => openModal('sectionModal'));
+document.getElementById('addPlanBtn').addEventListener('click', ()=>openModal('planModal'));
+document.getElementById('addSectionBtn').addEventListener('click', ()=>openModal('sectionModal'));
 document.getElementById('saveBtn').addEventListener('click', saveData);
 
 document.getElementById('exportBtn').addEventListener('click', function() {
-    const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'pricing-plans-' + new Date().toISOString().slice(0,10) + '.json';
-    a.click();
-    URL.revokeObjectURL(url);
-    showToast('Exported as JSON!');
+    const blob=new Blob([JSON.stringify(appData,null,2)],{type:'application/json'});
+    const url=URL.createObjectURL(blob); const a=document.createElement('a');
+    a.href=url; a.download='pricing-'+new Date().toISOString().slice(0,10)+'.json'; a.click(); URL.revokeObjectURL(url); showToast('Exported!');
 });
 
-// Warn before leaving with unsaved changes
-window.addEventListener('beforeunload', function(e) {
-    if (hasUnsavedChanges) {
-        e.preventDefault();
-        e.returnValue = '';
-    }
-});
+window.addEventListener('beforeunload', e=>{if(hasUnsavedChanges){e.preventDefault();e.returnValue=''}});
 
-// =============================================
-// INIT
-// =============================================
-function renderAll() {
-    renderPlanCards();
-    renderTable();
-}
+function renderAll(){renderPlanCards();renderTable()}
 
-// Start
-console.log('=== PRICING EDITOR INITIALIZING ===');
+console.log('=== PRICING EDITOR v5 WITH TOGGLES ===');
 loadData();
-console.log('[INIT] Data loaded, rendering...');
 renderAll();
-console.log('[INIT] Ready! Storage key:', STORAGE_KEY);
+setTimeout(initToggles, 100);
+console.log('[READY] Mode:', currentMode, '| Billing:', currentBilling);
 
 </script>
 </body>
